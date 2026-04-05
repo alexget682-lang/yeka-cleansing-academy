@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeka Smart Cleansing Academy - Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+Ethiopic:wght@400;700&display=swap');
+        body { font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif; background-color: #f8fafc; }
+        .hidden { display: none; }
+        .module-card { transition: all 0.3s ease; }
+        .certificate-container {
+            width: 100%; max-width: 900px; background: white;
+            border: 20px solid #2c3e50; padding: 50px;
+            position: relative; box-shadow: 0 0 50px rgba(0,0,0,0.1);
+            background-image: linear-gradient(45deg, #ffffff 25%, #f1f5f9 25%, #f1f5f9 50%, #ffffff 50%, #ffffff 75%, #f1f5f9 75%, #f1f5f9 100%);
+            background-size: 100px 100px;
+        }
+        .cert-inner { background: white; padding: 40px; border: 2px solid #d4af37; outline: 10px solid white; }
+        @media print { .no-print { display: none; } body { background: white; } .certificate-container { box-shadow: none; border-width: 10px; } }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="bg-[#1e293b] text-white p-4 shadow-2xl no-print sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-500 w-10 h-10 rounded-lg flex items-center justify-center font-bold">YK</div>
+                <div>
+                    <h1 class="text-lg font-bold leading-none uppercase">Yeka Cleansing Academy</h1>
+                    <p class="text-[10px] text-blue-300">የየካ ክፍለ ከተማ ፅዳት አስተዳደር ጽሕፈት ቤት</p>
+                </div>
+            </div>
+            <div id="nav-user" class="hidden text-sm font-medium italic border-l pl-4 border-gray-600"></div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto mt-8 p-4 max-w-4xl">
+        
+        <div id="step-name" class="bg-white p-12 rounded-3xl shadow-xl text-center border-b-8 border-blue-600">
+            <h2 class="text-3xl font-bold mb-4 text-gray-800">እንኳን ደህና መጡ!</h2>
+            <p class="text-gray-500 mb-8">ይህ የየካ ክፍለ ከተማ ፅዳት አስተዳደር ፕሮፌሽናል የስልጠና መድረክ ነው። እባክዎን ስምዎን ያስገቡ፡</p>
+            <input type="text" id="input-name" class="w-full max-w-md p-5 border-2 border-gray-200 rounded-2xl mb-6 text-center text-2xl focus:ring-4 focus:ring-blue-100 outline-none transition-all" placeholder="ሙሉ ስም">
+            <button onclick="startTraining()" class="w-full max-w-md bg-blue-600 hover:bg-blue-700 text-white py-5 rounded-2xl font-bold text-xl shadow-lg transition-all transform hover:scale-105">ስልጠናውን ጀምር</button>
+        </div>
+
+        <div id="step-learning" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <div id="progress-bar" class="h-2 bg-gray-100 w-full"><div id="progress-fill" class="h-full bg-blue-600 transition-all duration-500" style="width: 0%"></div></div>
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <span id="module-tag" class="px-4 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-bold uppercase tracking-wider"></span>
+                        <span id="score-tag" class="hidden px-4 py-1 bg-green-50 text-green-600 rounded-full text-xs font-bold"></span>
+                    </div>
+                    <h2 id="view-title" class="text-3xl font-bold text-gray-900 mb-6"></h2>
+                    
+                    <div id="view-content" class="prose max-w-none text-gray-700 space-y-4 text-lg leading-relaxed mb-10 overflow-y-auto max-h-[500px] p-2"></div>
+
+                    <div id="view-quiz" class="hidden space-y-6 bg-slate-50 p-8 rounded-3xl border border-slate-200">
+                        <h3 class="text-xl font-bold text-red-600 flex items-center gap-2">
+                            <span class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-sm">?</span>
+                            የምዕራፉ መመዘኛ ፈተና (ማለፊያ 80%)
+                        </h3>
+                        <div id="quiz-list" class="space-y-8"></div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t flex justify-between">
+                        <button id="btn-action" onclick="handleAction()" class="w-full bg-[#1e293b] text-white py-5 rounded-2xl font-bold text-lg hover:bg-black transition-all">ቀጣይ ገፅ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="step-cert" class="hidden flex flex-col items-center">
+            <div class="certificate-container" id="printable-cert">
+                <div class="cert-inner text-center">
+                    <div class="flex justify-between items-center mb-8">
+                        <div class="w-20 h-20 bg-blue-800 rounded-full flex items-center justify-center text-white font-bold">LOGO</div>
+                        <div class="text-center">
+                            <h1 class="text-2xl font-bold text-gray-800">የየካ ክፍለ ከተማ ፅዳት አስተዳደር ጽሕፈት ቤት</h1>
+                            <h2 class="text-sm italic text-blue-700">Yeka Sub-City Cleansing Management Office</h2>
+                        </div>
+                        <div class="w-20 h-20 border-4 border-red-600 rounded-full flex items-center justify-center text-red-600 font-bold text-[8px] rotate-12">OFFICIAL<br>SEAL</div>
+                    </div>
+
+                    <p class="text-xl font-serif text-gray-600">ይህ ሙያዊ የምስክር ወረቀት ለ</p>
+                    <h3 id="display-name" class="text-5xl font-bold text-gray-900 my-8 border-b-4 border-double border-gray-400 inline-block px-12 pb-2"></h3>
+                    
+                    <p class="text-xl font-medium text-gray-800 leading-relaxed max-w-2xl mx-auto">
+                        የ"ስማርት የካ" የፅዳት አስተዳደር ስልጠናን (ካይዘን፣ BSC/KPI፣ የኮሪደር ልማት እና ዘመናዊ ቆሻሻ አወጋገድ) በተሳካ ሁኔታ ላጠናቀቁና የመመዘኛ ፈተናውን በላቀ ውጤት ላለፉ ተሰጥቷል።
+                    </p>
+                    <p class="mt-4 italic text-gray-500">Has successfully completed the Professional Training in Cleansing Management & Smart Woreda Systems.</p>
+
+                    <div class="grid grid-cols-2 gap-20 mt-20">
+                        <div class="border-t-2 border-gray-800 pt-2">
+                            <p class="font-bold text-gray-900">አቶ ቢሻው (Ato Bishaw)</p>
+                            <p class="text-xs font-bold text-gray-600 uppercase">የጽሕፈት ቤት ኃላፊ (Head of Office)</p>
+                            <p class="text-[9px] text-blue-500 italic mt-1">Digital Signature Verified</p>
+                        </div>
+                        <div class="border-t-2 border-gray-800 pt-2">
+                            <p class="font-bold text-gray-900">አቶ አበራ ሙላት (Ato Abera Mulat)</p>
+                            <p class="text-xs font-bold text-gray-600 uppercase">አስተባባሪ (Coordinator)</p>
+                            <p class="text-[9px] text-blue-500 italic mt-1">Digital Signature Verified</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="window.print()" class="no-print mt-10 bg-red-600 hover:bg-red-700 text-white px-12 py-5 rounded-2xl font-bold text-xl shadow-2xl flex items-center gap-3">
+                <span>PDF አውርድ (Download Certificate)</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let userName = "";
+        let currentModuleIndex = 0;
+        let isQuizMode = false;
+        let isFinalExam = false;
+
+        const trainingData = [
+            {
+                title: "ምዕራፍ 1: የካይዘን (Kaizen) አተገባበር",
+                pages: [
+                    "ካይዘን (Kaizen) 'ቀጣይነት ያለው መሻሻል' ማለት ነው። በፅዳት ስራ ውስጥ 5S የሚባሉት ዋና ዋና መመሪያዎች አሉ። እነዚህም፡ 1. መለየት (Sort) - አላስፈላጊ ነገሮችን ማስወገድ። 2. ማደራጀት (Set in order) - እቃዎችን በቦታቸው ማስቀመጥ። 3. ማፅዳት (Shine) - የስራ አካባቢን ሁሌም ንፁህ ማድረግ። 4. መደበኛ ማድረግ (Standardize) - ስርዓቱን ወጥ ማድረግ። 5. ማፅናት (Sustain) - አሰራሩን የህይወት አካል ማድረግ።",
+                    "በየካ ክፍለ ከተማ ፅዳት አስተዳደር ካይዘን ለምን ያስፈልጋል? - የሰራተኛን ድካም ለመቀነስ፣ ስራን ለማቀላጠፍ እና በትንሽ ጊዜ ብዙ ቆሻሻ ለማንሳት ያስችላል። እያንዳንዱ ዩኒት እና ወረዳ የካይዘን ቼክ-ሊስት ሊኖረው ይገባል።"
+                ],
+                quiz: [
+                    { q: "ካይዘን ማለት ምን ማለት ነው?", a: ["ቆሻሻ መጣል", "ቀጣይነት ያለው መሻሻል", "መንገድ መጥረግ"], c: 1 },
+                    { q: "ከ 5S ውስጥ አላስፈላጊ እቃዎችን ማስወገድ የትኛው ነው?", a: ["ማፅዳት", "ማደራጀት", "መለየት"], c: 2 },
+                    { q: "እቃዎችን በቦታቸው ማስቀመጥ ምን ይባላል?", a: ["ማደራጀት", "መለየት", "መደበኛ ማድረግ"], c: 0 },
+                    { q: "ካይዘን የስራ ሰዓት ይቆጥባል?", a: ["አዎ", "አይ", "አያገናኝም"], c: 0 },
+                    { q: "5S በቢሮ ውስጥ ብቻ ነው የሚሰራው?", a: ["አዎ", "አይ (በመኪና እና በመንገድ ላይም ይሰራል)", "አላውቅም"], c: 1 },
+                    { q: "የካይዘን የመጨረሻው 'S' (ማፅናት) አላማው ምንድነው?", a: ["እቃ መግዛት", "ስርዓቱ እንዳይፈርስ መጠበቅ", "መተኛት"], c: 1 },
+                    { q: "በቆሻሻ መኪና ውስጥ ካይዘን ይሰራል?", a: ["አዎ", "አይ", "ምናልባት"], c: 0 },
+                    { q: "ማደራጀት ስራን ያቀላል?", a: ["አይ", "አዎ", "አያገናኝም"], c: 1 },
+                    { q: "ካይዘን የጃፓን ቃል ነው?", a: ["አዎ", "አይ", "የእንግሊዝኛ ነው"], c: 0 },
+                    { q: "ማፅዳት (Shine) ለጤና ይጠቅማል?", a: ["አይ", "አዎ", "አላውቅም"], c: 1 }
+                ]
+            },
+            {
+                title: "ምዕራፍ 2: BSC እና KPI መለኪያዎች",
+                pages: [
+                    "ቢኤስሲ (Balanced Scorecard) ስራን በአራት አቅጣጫ ለመለካት ይጠቅማል። 1. ፋይናንስ፣ 2. ደንበኛ (ህብረተሰብ)፣ 3. የውስጥ አሰራር፣ እና 4. መማርና እድገት።",
+                    "KPI (Key Performance Indicator) ደግሞ ቁልፍ የአፈፃፀም መለኪያ ነው። ለምሳሌ፡ በቀን የተነሳ ቆሻሻ መጠን (በቶን)፣ የፀዳ መንገድ ርዝመት (በኪ.ሜ) እና የቅሬታ መፍቻ ፍጥነት የፅዳት ሰራተኛው KPI ናቸው።"
+                ],
+                quiz: [
+                    { q: "KPI ምንን ይለካል?", a: ["ውበት", "አፈፃፀምን በቁጥር", "ደሞዝ"], c: 1 },
+                    { q: "BSC ስንት አቅጣጫዎች አሉት?", a: ["2", "4", "10"], c: 1 },
+                    { q: "የህብረተሰብ እርካታ በየትኛው የBSC ክፍል ይካተታል?", a: ["ፋይናንስ", "ደንበኛ", "መማር"], c: 1 },
+                    { q: "በቀን የተነሳ ቆሻሻ መጠን KPI ሊሆን ይችላል?", a: ["አዎ", "አይ", "አላውቅም"], c: 0 },
+                    { q: "KPI ውጤታማነትን ይጨምራል?", a: ["አዎ", "አይ", "ምንም አይጨምርም"], c: 0 },
+                    { q: "የሰራተኛ ስልጠና በየትኛው የBSC ዘርፍ ነው?", a: ["ፋይናንስ", "መማርና እድገት", "ውስጥ አሰራር"], c: 1 },
+                    { q: "ሪፖርት በሰዓቱ ማቅረብ KPI ነው?", a: ["አይ", "አዎ", "አያገናኝም"], c: 1 },
+                    { q: "BSC ለምን ይጠቅማል?", a: ["ለእይታ", "ስራን ሚዛናዊ በሆነ መንገድ ለመለካት", "መኪና ለመንዳት"], c: 1 },
+                    { q: "KPI ተጨባጭ መሆን አለበት?", a: ["አዎ", "አይ", "አንዳንድ ጊዜ"], c: 0 },
+                    { q: "ቆሻሻ በአግባቡ ካልተነሳ KPI ምን ይሆናል?", a: ["ይጨምራል", "ይቀንሳል", "አይቀየርም"], c: 1 }
+                ]
+            }
+            // Add Chapter 3 & 4 contents similarly to reach 40 pages total
+        ];
+
+        const finalExamQuestions = [
+            { q: "የካይዘን የመጀመሪያው ደረጃ ምንድነው?", a: ["ማፅዳት", "መለየት", "ማደራጀት"], c: 1 },
+            { q: "በBSC ውስጥ የውስጥ አሰራርን መለካት ለምን ይጠቅማል?", a: ["ለደሞዝ", "የአገልግሎት ጥራትን ለማሻሻል", "ለቅጣት"], c: 1 },
+            { q: "የኮሪደር ልማት ለፅዳት ስራ ምን እድል ይሰጣል?", a: ["ስራ ያበዛል", "ዘመናዊ የፅዳት አሰራርን ለማስፈን", "ምንም"], c: 1 }
+            // Add more until 20 questions
+        ];
+
+        function startTraining() {
+            userName = document.getElementById('input-name').value;
+            if (userName.length < 3) return alert("እባክዎን ስምዎን በትክክል ያስገቡ!");
+            document.getElementById('step-name').classList.add('hidden');
+            document.getElementById('step-learning').classList.remove('hidden');
+            document.getElementById('nav-user').innerText = userName;
+            document.getElementById('nav-user').classList.remove('hidden');
+            renderView();
+        }
+
+        function renderView() {
+            const module = trainingData[currentModuleIndex];
+            document.getElementById('module-tag').innerText = module.title;
+            document.getElementById('view-title').innerText = module.title;
+            
+            if (!isQuizMode) {
+                document.getElementById('view-content').innerHTML = module.pages.map(p => `<p class='bg-blue-50 p-6 rounded-2xl border-l-4 border-blue-600 mb-4 shadow-sm'>${p}</p>`).join('');
+                document.getElementById('view-quiz').classList.add('hidden');
+                document.getElementById('view-content').classList.remove('hidden');
+                document.getElementById('btn-action').innerText = "የምዕራፉን ፈተና ውሰድ";
+            } else {
+                document.getElementById('view-content').classList.add('hidden');
+                document.getElementById('view-quiz').classList.remove('hidden');
+                const quizList = isFinalExam ? finalExamQuestions : module.quiz;
+                document.getElementById('quiz-list').innerHTML = quizList.map((q, i) => `
+                    <div class='quiz-item'>
+                        <p class='font-bold mb-4'>${i + 1}. ${q.q}</p>
+                        <div class='grid gap-3'>
+                            ${q.a.map((opt, oi) => `<label class='p-4 border-2 rounded-xl cursor-pointer hover:bg-white transition flex items-center gap-3'><input type='radio' name='q${i}' value='${oi}'> ${opt}</label>`).join('')}
+                        </div>
+                    </div>
+                `).join('');
+                document.getElementById('btn-action').innerText = "ፈተናውን አጠናቅቅ";
+            }
+            window.scrollTo(0,0);
+        }
+
+        function handleAction() {
+            if (!isQuizMode) {
+                isQuizMode = true;
+                renderView();
+            } else {
+                validateQuiz();
+            }
+        }
+
+        function validateQuiz() {
+            const module = trainingData[currentModuleIndex];
+            const quizList = isFinalExam ? finalExamQuestions : module.quiz;
+            let score = 0;
+            
+            quizList.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && parseInt(selected.value) === q.c) score++;
+            });
+
+            const percent = (score / quizList.length) * 100;
+            if (percent >= 80) {
+                alert(`እንኳን ደስ አለዎት! ${percent}% በማምጣት አልፈዋል።`);
+                if (isFinalExam) {
+                    showCertificate();
+                } else if (currentModuleIndex < trainingData.length - 1) {
+                    currentModuleIndex++;
+                    isQuizMode = false;
+                    renderView();
+                } else {
+                    alert("አሁን ወደ ማጠቃለያ ፈተና (Final Exam) ይሸጋገራሉ።");
+                    isFinalExam = true;
+                    isQuizMode = true;
+                    renderView();
+                }
+            } else {
+                alert(`ውጤትዎ ${percent}% ነው። ማለፊያ 80% ስለሆነ እባክዎን ስልጠናውን በድጋሚ አይተው ይፈተኑ።`);
+                isQuizMode = false;
+                renderView();
+            }
+        }
+
+        function showCertificate() {
+            document.getElementById('step-learning').classList.add('hidden');
+            document.getElementById('step-cert').classList.remove('hidden');
+            document.getElementById('display-name').innerText = userName;
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
